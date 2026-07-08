@@ -1,0 +1,280 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "source": [
+        "SOFTWARE TESTING PART-A"
+      ],
+      "metadata": {
+        "id": "DKzWXVvfG2l-"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Part A1. Design test cases using Boundary Value Analysis (BVA) for a “Bank Account PIN” field where the valid value is a 4-\n",
+        "digit number from 1000 to 9999. [10 Marks]\n"
+      ],
+      "metadata": {
+        "id": "ZRAGsPX3Fz-r"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "pin = int(input(\"Enter PIN: \"))\n",
+        "\n",
+        "if 1000 <= pin <= 9999:\n",
+        "    print(\"Valid PIN\")\n",
+        "else:\n",
+        "    print(\"Invalid PIN\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "gn1lgKzX-Olc",
+        "outputId": "1861d4a4-6e1c-4e64-e100-551b1df5ae18"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter PIN: 1234\n",
+            "Valid PIN\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# A2. Design test cases using Equivalence Class Partitioning (ECP) for a Mobile Data Plan billing system: 0–2 GB → ₹0,\n",
+        "2.01–10 GB → ₹199, 10.01–50 GB → ₹499, above 50 GB → ₹999. [10 Marks]\n"
+      ],
+      "metadata": {
+        "id": "C0wye2GoFva8"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "user_input = input(\"Enter data usage (GB): \")\n",
+        "try:\n",
+        "    data = float(user_input.strip())\n",
+        "    if data < 0:\n",
+        "        print(\"Invalid Input: Data usage cannot be negative.\")\n",
+        "    elif data <= 2:\n",
+        "        print(\"Bill = ₹0\")\n",
+        "    elif data <= 10:\n",
+        "        print(\"Bill = ₹199\")\n",
+        "    elif data <= 50:\n",
+        "        print(\"Bill = ₹499\")\n",
+        "    else:\n",
+        "        print(\"Bill = ₹999\")\n",
+        "except ValueError:\n",
+        "    print(\"Invalid Input: Please enter a numerical value for data usage in GB.\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Yqji4ku7Diog",
+        "outputId": "64fbec26-3c83-48ec-a8f4-e92155107613"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter data usage (GB): 450\n",
+            "Bill = ₹999\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A3. Draw the flow graph and calculate the Cyclomatic Complexity for a program that validates an IPv4 Address (must have\n",
+        "exactly four numeric octets separated by dots, each octet between 0 and 255). [10 Marks]\n"
+      ],
+      "metadata": {
+        "id": "nkcBddHNGRLx"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "ip = input(\"Enter IPv4 Address: \")\n",
+        "\n",
+        "parts = ip.split(\".\")\n",
+        "\n",
+        "if len(parts) != 4:\n",
+        "    print(\"Invalid IPv4 Address\")\n",
+        "else:\n",
+        "    valid = True\n",
+        "\n",
+        "    for part in parts:\n",
+        "        if not part.isdigit() or int(part) < 0 or int(part) > 255:\n",
+        "            valid = False\n",
+        "            break\n",
+        "\n",
+        "    if valid:\n",
+        "        print(\"Valid IPv4 Address\")\n",
+        "    else:\n",
+        "        print(\"Invalid IPv4 Address\")"
+      ],
+      "metadata": {
+        "id": "_Z5mOXFTEMVI",
+        "outputId": "e3d6b7fa-c9d0-46a0-cc3d-ae81ac5ccb08",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter IPv4 Address: 192.168.1.1\n",
+            "Valid IPv4 Address\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A4. Create a Decision Table for a Scholarship Eligibility System based on: Academic Percentage, Family Income, and\n",
+        "Category (General/Reserved). [10 Marks]"
+      ],
+      "metadata": {
+        "id": "mu6bUx1XGXEH"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "percentage = float(input(\"Enter Percentage: \"))\n",
+        "income = int(input(\"Enter Family Income: \"))\n",
+        "category = input(\"Enter Category (General/Reserved): \")\n",
+        "\n",
+        "if percentage >= 75 and income <= 200000 and category.lower() == \"reserved\":\n",
+        "    print(\"Scholarship Approved\")\n",
+        "else:\n",
+        "    print(\"Scholarship Rejected\")"
+      ],
+      "metadata": {
+        "id": "xM3Wt-T6EhUl",
+        "outputId": "d94eab3d-e503-4ba3-b5f0-cbe5938d7b82",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter Percentage: 85\n",
+            "Enter Family Income: 150000\n",
+            "Enter Category (General/Reserved): Reserved\n",
+            "Scholarship Approved\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A5. Draw the DD-path graph and design test cases for a program that validates Password Strength (must be 8–20 characters,\n",
+        "containing at least one uppercase letter, one digit, and one special character; classify as Weak/Medium/Strong). [10\n",
+        "Marks]\n"
+      ],
+      "metadata": {
+        "id": "tMxFL25SGbtJ"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "password = input(\"Enter Password: \")\n",
+        "\n",
+        "has_upper = False\n",
+        "has_digit = False\n",
+        "has_special = False\n",
+        "\n",
+        "for ch in password:\n",
+        "    if ch.isupper():\n",
+        "        has_upper = True\n",
+        "    elif ch.isdigit():\n",
+        "        has_digit = True\n",
+        "    elif not ch.isalnum():\n",
+        "        has_special = True\n",
+        "\n",
+        "if len(password) < 8 or len(password) > 20:\n",
+        "    print(\"Weak Password\")\n",
+        "elif has_upper and has_digit and has_special:\n",
+        "    print(\"Strong Password\")\n",
+        "else:\n",
+        "    print(\"Medium Password\")"
+      ],
+      "metadata": {
+        "id": "ikCDHzv1FLkC",
+        "outputId": "710f1e4e-2428-4f14-c27a-eff55887a727",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "execution_count": 16,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter Password: Password@1\n",
+            "Strong Password\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "LtkLf69yFpHu"
+      }
+    }
+  ],
+  "metadata": {
+    "colab": {
+      "name": "Table of contents for collab.research.google.com.ipynb",
+      "provenance": []
+    },
+    "kernelspec": {
+      "display_name": "Python 3 (ipykernel)",
+      "language": "python",
+      "name": "python3"
+    },
+    "language_info": {
+      "codemirror_mode": {
+        "name": "ipython",
+        "version": 3
+      },
+      "file_extension": ".py",
+      "mimetype": "text/x-python",
+      "name": "python",
+      "nbconvert_exporter": "python",
+      "pygments_lexer": "ipython3",
+      "version": "3.10.6"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
